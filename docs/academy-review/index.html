@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<!-- Template for docs/academy-review/index.html. academy-preview.mjs fills in the Academy site's own
+     markup, styles and scripts. Holds no application data. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team USA Academy draft</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@800;900&display=swap">
+  <style>
+:root {
+  --bg: #d6dee1;
+  --panel: rgba(252, 248, 241, 0.76);
+  --panel-strong: rgba(251, 247, 240, 0.94);
+  --ink: #162026;
+  --muted: #51606a;
+  --line: rgba(22, 32, 38, 0.12);
+  --navy: #1d2f4a;
+  --flag-blue: #0a3161;
+  --flag-red: #b31942;
+  --accent-red: #b24133;
+  --accent-red-bright: #d0543f;
+  --accent-gold: #f0b735;
+  --accent-blue: #3c6dcb;
+  --accent-cyan: #2b9aa6;
+  --success: #2f8a4a;
+
+  /* Shape: buttons 12, large buttons and cards 16, feature panels 24, pills fully round. */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 104px;
+
+  /* Spacing: 4px base grid. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-20: 5rem;
+  --section-gap: clamp(5rem, 9vw, 7.5rem);
+
+  /* Type: rounded heavy headlines, Inter for everything else. */
+  --headline: "Nunito", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-display: clamp(2.6rem, 6.2vw, 3.8125rem);
+  --text-heading-lg: clamp(2.3rem, 5.4vw, 3.5rem);
+  --text-heading: clamp(2rem, 4.6vw, 3rem);
+  --text-heading-sm: clamp(1.6rem, 3.4vw, 2.25rem);
+  --text-body-lg: 1.25rem;
+  --text-body: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 var(--text-body)/1.5 var(--body);
+  letter-spacing: 0.005em;
+  overflow-x: hidden;
+  background:
+  radial-gradient(circle at top left, rgba(178, 65, 51, 0.14), transparent 26%),
+  radial-gradient(circle at top right, rgba(60, 109, 203, 0.12), transparent 30%),
+  linear-gradient(180deg, #d5dde0 0%, #cfd9dc 100%);
+  background-color: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+.shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+/* ---------- nav ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(214, 222, 225, 0.82);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.75rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font: 900 1rem/1 var(--headline);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 2.5rem;
+  height: 1.8rem;
+  padding-top: 0.22rem;
+  border-radius: 5px;
+  overflow: hidden;
+  background:
+    linear-gradient(var(--flag-blue), var(--flag-blue)) 0 0 / 100% 58% no-repeat,
+    repeating-linear-gradient(180deg, var(--flag-red) 0 0.15rem, #fff 0.15rem 0.3rem);
+  box-shadow: inset 0 0 0 1px rgba(22, 32, 38, 0.18);
+  color: #fff;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  font: 500 0.9375rem/1 var(--display);
+}
+
+.nav-links a:not(.button) {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.nav-links a:not(.button):hover {
+  color: var(--ink);
+}
+
+/* ---------- type ---------- */
+
+.eyebrow,
+.section-kicker {
+  margin: 0;
+  font: 700 0.8125rem/1.2 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+}
+
+h1,
+h2 {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--headline);
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.lede {
+  font-size: var(--text-body-lg);
+  line-height: 1.45;
+  color: var(--muted);
+  max-width: 54ch;
+  margin: 0;
+}
+
+/* ---------- buttons ---------- */
+
+.button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4) var(--space-6);
+  font: 500 var(--text-body)/1 var(--display);
+  letter-spacing: 0.016em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.button-primary {
+  background: var(--accent-red);
+  color: #fff;
+  border-color: var(--accent-red);
+}
+
+.button-primary:hover,
+.button-primary:focus-visible {
+  background: var(--accent-red-bright);
+  border-color: var(--accent-red-bright);
+}
+
+.button-small {
+  padding: var(--space-2) var(--space-4);
+  font-size: 0.875rem;
+}
+
+.button-large {
+  padding: 1.2rem var(--space-6);
+  border-radius: var(--radius-md);
+  font-size: 1.0625rem;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(60, 109, 203, 0.55);
+  outline-offset: 2px;
+}
+
+/* ---------- landing: hero ---------- */
+
+.hero {
+  padding: var(--space-10) 0 var(--section-gap);
+}
+
+.hero-map {
+  position: relative;
+}
+
+.hero-map-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.hero-map-header h2 {
+  margin: 0;
+  font-size: var(--text-heading-sm);
+  line-height: 1.1;
+}
+
+.landing-map {
+  position: relative;
+  aspect-ratio: 975 / 610;
+  max-height: 70vh;
+  margin: 0 auto;
+}
+
+.landing-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.us-map path,
+.us-map polyline,
+.us-map circle {
+  vector-effect: non-scaling-stroke;
+}
+
+.map-states path {
+  fill: rgba(252, 248, 241, 0.92);
+  stroke: none;
+  transition: fill 160ms ease;
+}
+
+.map-states path:hover {
+  fill: #fff;
+}
+
+.map-borders {
+  fill: none;
+  stroke: rgba(29, 47, 74, 0.35);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.map-states {
+  filter: drop-shadow(0 10px 18px rgba(29, 38, 44, 0.16));
+}
+
+.map-regions path {
+  fill-opacity: 0.32;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  cursor: default;
+}
+
+.map-regions path:hover,
+.map-regions path.is-active {
+  fill-opacity: 0.5;
+}
+
+.map-regions path.is-draft {
+  fill: var(--accent-red);
+  fill-opacity: 0.12;
+  stroke: var(--accent-red);
+  stroke-dasharray: 5 4;
+}
+
+.map-tooltip {
+  position: absolute;
+  z-index: 5;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(22, 32, 38, 0.9);
+  color: #fff9f1;
+  font: 0.82rem/1.35 var(--display);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.map-tooltip strong {
+  font-size: 0.92rem;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  font: 0.82rem/1 var(--display);
+  color: var(--muted);
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+  vertical-align: -0.1rem;
+}
+
+.region-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.region-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border: 2px solid transparent;
+  transition: border-color 160ms ease;
+}
+
+.region-card.is-active {
+  border-color: var(--path-color);
+}
+
+.region-card h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.region-card p {
+  margin: 0 0 var(--space-4);
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.region-card .chip {
+  background: rgba(22, 32, 38, 0.07);
+  color: var(--ink);
+}
+
+.hero-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6) var(--space-12);
+  align-items: start;
+  margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--line);
+}
+
+.hero-copy h1 {
+  font-size: var(--text-display);
+  line-height: 0.9;
+  margin: 0;
+}
+
+.hero-copy h1 em {
+  font-style: normal;
+  color: var(--accent-red);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.window-status {
+  display: inline-flex;
+  margin-top: var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--line);
+  font: 500 0.875rem/1.3 var(--display);
+}
+
+/* ---------- landing: bands ---------- */
+
+.band {
+  position: relative;
+  padding: var(--section-gap) 0;
+  isolation: isolate;
+}
+
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: var(--panel);
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  z-index: -1;
+}
+
+.band-plain {
+  padding: var(--section-gap) 0;
+}
+
+.section-heading {
+  margin-bottom: var(--space-12);
+  max-width: 68ch;
+}
+
+.section-heading h2 {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--text-heading);
+  line-height: 0.95;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.pillar {
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--panel-strong);
+}
+
+.pillar-number {
+  font: 900 var(--text-heading-sm)/1 var(--headline);
+  color: var(--accent-red);
+}
+
+.pillar h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.pillar p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.path-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.path-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--panel-strong);
+}
+
+.path-card h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.path-card h3::before,
+.path-option h3::before,
+.region-card h3::before {
+  content: "";
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-top: 0.3em;
+  border-radius: 50%;
+  background: var(--path-color, var(--accent-red));
+}
+
+.path-card > p {
+  margin: 0 0 var(--space-6);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.check-list {
+  list-style: none;
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  line-height: 1.45;
+}
+
+.check-list li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0.18rem;
+  display: grid;
+  place-items: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: var(--path-color, var(--accent-red));
+  color: #fff;
+  font: 700 0.68rem/1 var(--display);
+}
+
+.path-card .button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.page-header {
+  padding-bottom: var(--space-12);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.standard-list {
+  counter-reset: standard;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.standard-list li {
+  counter-increment: standard;
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-5) var(--space-6);
+  background: var(--panel-strong);
+  border-radius: var(--radius-md);
+  line-height: 1.5;
+}
+
+.standard-list li::before {
+  content: counter(standard, decimal-leading-zero);
+  font: 900 1.25rem/1.2 var(--headline);
+  color: var(--accent-red);
+}
+
+.standard-list strong {
+  font-weight: 600;
+}
+
+.doctrine-prompts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.prompt {
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--panel-strong);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.prompt strong {
+  display: block;
+  margin-bottom: var(--space-2);
+  font: 800 1.5rem/1.15 var(--headline);
+  color: var(--ink);
+}
+
+/* calendar */
+
+.calendar {
+  background: var(--panel-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+}
+
+.calendar-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  font: 500 0.8125rem/1 var(--display);
+  color: var(--muted);
+  margin-bottom: var(--space-3);
+}
+
+.calendar-track {
+  position: relative;
+  height: 3rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, rgba(22, 32, 38, 0.04) 0 calc(100% / 12), rgba(22, 32, 38, 0.09) calc(100% / 12) calc(100% / 6));
+}
+
+.calendar-window,
+.calendar-after {
+  position: absolute;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  border-radius: var(--radius-pill);
+  color: #fff9f1;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  font: 600 0.875rem/1 var(--display);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.calendar-window {
+  background: linear-gradient(90deg, var(--accent-red), var(--accent-red-bright));
+}
+
+.calendar-after {
+  background: var(--navy);
+}
+
+.calendar-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(240, 183, 53, 0.3);
+}
+
+.calendar-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.calendar-notes div {
+  line-height: 1.5;
+}
+
+.calendar-notes strong {
+  display: block;
+  font: 700 0.8125rem/1.3 var(--display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red);
+  margin-bottom: var(--space-2);
+}
+
+/* faq */
+
+.faq {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.faq details {
+  background: var(--panel-strong);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-6);
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: var(--space-5) 0;
+  font: 600 1.0625rem/1.35 var(--display);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--accent-red);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  margin: 0 0 var(--space-5);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cta-band {
+  text-align: center;
+  padding: var(--section-gap) 0;
+}
+
+.cta-band h2 {
+  font-size: var(--text-heading-lg);
+  line-height: 0.92;
+  margin: var(--space-3) 0 var(--space-5);
+}
+
+.cta-band p {
+  color: var(--muted);
+  max-width: 52ch;
+  margin: 0 auto var(--space-8);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: var(--space-8) 0 var(--space-10);
+  font: 400 0.875rem/1.5 var(--display);
+  color: var(--muted);
+}
+
+.site-footer .shell {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- application ---------- */
+
+.apply-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-10);
+  padding: var(--space-10) 0 var(--section-gap);
+  align-items: start;
+}
+
+.apply-header {
+  padding: var(--space-12) 0 0;
+}
+
+.apply-header h1 {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--text-heading);
+  line-height: 0.95;
+}
+
+.stepper {
+  position: sticky;
+  top: 5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stepper button {
+  appearance: none;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted);
+  font: 500 0.9375rem/1.2 var(--display);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.stepper .step-index {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 32, 38, 0.2);
+  font: 700 0.8125rem/1 var(--display);
+}
+
+.stepper li.is-current button {
+  background: var(--panel-strong);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stepper li.is-current .step-index {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.stepper li.is-done .step-index {
+  border-color: var(--accent-red);
+  background: var(--accent-red);
+  color: #fff9f1;
+}
+
+.form-card {
+  background: var(--panel-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(var(--space-6), 4vw, var(--space-12));
+}
+
+.form-card h2 {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--text-heading-sm);
+  line-height: 1.05;
+}
+
+.step-intro {
+  margin: 0 0 var(--space-10);
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+
+.field {
+  margin-bottom: var(--space-8);
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.field > label,
+.field > legend,
+.field > .field-label {
+  display: block;
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font: 600 1rem/1.35 var(--display);
+}
+
+.required-mark {
+  color: var(--accent-red);
+  margin-left: 0.2rem;
+}
+
+.field-help {
+  margin: 0 0 var(--space-3);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field textarea,
+.field select {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(22, 32, 38, 0.2);
+  border-radius: var(--radius-sm);
+  background: #fffdf9;
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body);
+}
+
+.field input[type="number"] {
+  max-width: 9rem;
+}
+
+.field select {
+  max-width: 22rem;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(60, 109, 203, 0.18);
+}
+
+.field.has-error > input,
+.field.has-error > textarea,
+.field.has-error > select,
+.field.has-error .choice-list,
+.field.has-error .region-editor {
+  border-color: var(--accent-red);
+}
+
+.field-error {
+  margin: var(--space-2) 0 0;
+  color: var(--accent-red);
+  font: 600 0.875rem/1.3 var(--display);
+}
+
+.choice-list {
+  display: grid;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(22, 32, 38, 0.1);
+  cursor: pointer;
+  line-height: 1.45;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--accent-red);
+  background: rgba(178, 65, 51, 0.06);
+}
+
+.choice input {
+  margin: 0.2rem 0 0;
+  accent-color: var(--accent-red);
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+}
+
+.choice-list.is-inline {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.path-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.path-option {
+  position: relative;
+  display: block;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 2px solid rgba(22, 32, 38, 0.1);
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+}
+
+.path-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.path-option:has(input:checked) {
+  border-color: var(--path-color);
+  background: #fff;
+}
+
+.path-option:has(input:focus-visible) {
+  outline: 3px solid rgba(60, 109, 203, 0.55);
+  outline-offset: 2px;
+}
+
+.path-option h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.path-option p {
+  margin: 0 0 var(--space-4);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.path-option .check-list {
+  margin: 0;
+  gap: var(--space-2);
+  font-size: 0.875rem;
+}
+
+.path-option .check-list li::before {
+  width: 0.9rem;
+  height: 0.9rem;
+  font-size: 0.6rem;
+}
+
+.path-hint {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: rgba(60, 109, 203, 0.08);
+  border: 1px solid rgba(60, 109, 203, 0.25);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  font: 0.85rem/1.2 var(--display);
+  color: var(--muted);
+}
+
+.scale input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-red);
+}
+
+.scale-value {
+  margin-top: 0.4rem;
+  text-align: center;
+  font: 700 0.88rem/1 var(--display);
+}
+
+/* region editor */
+
+.region-editor {
+  border: 1px solid rgba(22, 32, 38, 0.15);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #fff;
+}
+
+.region-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: rgba(22, 32, 38, 0.04);
+  border-bottom: 1px solid rgba(22, 32, 38, 0.1);
+}
+
+.tool-group {
+  display: inline-flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  background: rgba(22, 32, 38, 0.07);
+}
+
+.tool-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: var(--space-2) var(--space-3);
+  font: 500 0.875rem/1 var(--display);
+  cursor: pointer;
+}
+
+.tool-button[aria-pressed="true"] {
+  background: var(--accent-red);
+  color: #fff9f1;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.region-toolbar select {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(22, 32, 38, 0.18);
+  background: #fff;
+  font: 500 0.875rem/1 var(--display);
+  color: var(--ink);
+}
+
+.region-map {
+  position: relative;
+  aspect-ratio: 975 / 610;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(178, 65, 51, 0.08), transparent 40%),
+    linear-gradient(180deg, #dbe3e6 0%, #cfd9dc 100%);
+}
+
+.region-map .us-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.us-map.is-pan {
+  cursor: grab;
+}
+
+.us-map.is-pan:active {
+  cursor: grabbing;
+}
+
+.us-map.is-freehand,
+.us-map.is-points {
+  cursor: crosshair;
+}
+
+.drawn-shapes path,
+.map-regions path.is-review {
+  fill: var(--accent-red-bright);
+  fill-opacity: 0.26;
+  stroke: var(--accent-red);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.draw-stroke,
+.draw-points-line {
+  fill: none;
+  stroke: var(--accent-red);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  stroke-linejoin: round;
+}
+
+.draw-vertex {
+  fill: #fff9f1;
+  stroke: var(--accent-red);
+  stroke-width: 2;
+}
+
+.draw-vertex.is-first {
+  fill: var(--accent-red);
+}
+
+.region-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 0.85rem;
+  border-top: 1px solid rgba(22, 32, 38, 0.1);
+  font: 0.88rem/1.4 var(--display);
+  color: var(--muted);
+  min-height: 3.2rem;
+}
+
+.region-hint {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+}
+
+.region-status strong {
+  color: var(--ink);
+}
+
+.state-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: rgba(178, 65, 51, 0.1);
+  color: var(--accent-red);
+  font: 600 0.8125rem/1.2 var(--display);
+}
+
+/* nav row */
+
+.form-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.save-note {
+  font: 0.8rem/1.3 var(--display);
+  color: var(--muted);
+}
+
+/* review */
+
+.review-section {
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(22, 32, 38, 0.1);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.review-section header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: rgba(22, 32, 38, 0.04);
+}
+
+.review-section h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.review-section dl {
+  margin: 0;
+  padding: 0.5rem 1rem 0.9rem;
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.8fr) 1.2fr;
+  gap: 0.6rem 1.25rem;
+}
+
+.review-section dt {
+  font: 500 0.875rem/1.4 var(--display);
+  color: var(--muted);
+}
+
+.review-section dd {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-map {
+  aspect-ratio: 975 / 610;
+  max-height: 320px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: linear-gradient(180deg, #dbe3e6 0%, #cfd9dc 100%);
+}
+
+.review-map .us-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.review-people {
+  margin: 0;
+  padding-left: 1.1rem;
+  white-space: normal;
+}
+
+.review-people li + li {
+  margin-top: 0.25rem;
+}
+
+.privacy-notice {
+  margin-top: var(--space-8);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: rgba(29, 47, 74, 0.06);
+}
+
+.privacy-notice h3 {
+  margin: 0 0 var(--space-3);
+  font-size: 1.125rem;
+}
+
+.privacy-notice ul {
+  margin: 0;
+  padding-left: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.review-empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.link-button {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--accent-red);
+  font: 600 0.875rem/1 var(--display);
+  cursor: pointer;
+  text-decoration: underline;
+  padding: var(--space-1);
+}
+
+/* confirmation */
+
+.confirmation {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+}
+
+.confirmation-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(47, 138, 74, 0.14);
+  color: var(--success);
+  font: 900 1.8rem/1 var(--headline);
+  margin-bottom: var(--space-4);
+}
+
+.confirmation h2 {
+  margin: 0 0 0.6rem;
+}
+
+.confirmation p {
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 54ch;
+  margin: 0 auto 1rem;
+}
+
+.confirmation .app-id {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: rgba(22, 32, 38, 0.07);
+  font: 700 0.95rem/1 "Cascadia Code", Consolas, monospace;
+  color: var(--ink);
+  margin-bottom: var(--space-5);
+}
+
+.confirmation-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.notice {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-sm);
+  background: rgba(240, 183, 53, 0.16);
+  border: 1px solid rgba(240, 183, 53, 0.55);
+  line-height: 1.5;
+  text-align: left;
+  max-width: 56ch;
+  margin: var(--space-4) auto 0;
+}
+
+.notice.is-error {
+  background: rgba(178, 65, 51, 0.1);
+  border-color: rgba(178, 65, 51, 0.4);
+}
+
+.map-error {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  font: 0.9rem/1.4 var(--display);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 960px) {
+  .hero-copy {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars,
+  .path-grid,
+  .path-options {
+    grid-template-columns: 1fr;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .apply-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 1.25rem;
+  }
+
+  .stepper {
+    position: static;
+    display: flex;
+    overflow-x: auto;
+    gap: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .stepper li {
+    flex: none;
+  }
+
+  .stepper button {
+    grid-template-columns: 1.6rem auto;
+    padding: 0.45rem 0.6rem;
+    font-size: 0.82rem;
+  }
+
+  .stepper .step-index {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: calc(100% - 2rem);
+  }
+
+  .nav-links .nav-hide-sm {
+    display: none;
+  }
+
+  .doctrine-prompts,
+  .calendar-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .calendar-window span,
+  .calendar-after span {
+    font-size: 0.72rem;
+  }
+
+  .review-section dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .review-section dd {
+    margin-bottom: 0.6rem;
+  }
+
+  .stepper .step-label {
+    display: none;
+  }
+
+  .stepper li.is-current .step-label {
+    display: inline;
+  }
+
+  .form-nav {
+    flex-wrap: wrap;
+  }
+
+  .save-note {
+    order: 3;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.field > .field-label {
+  margin-top: 0;
+}
+
+/* people editor */
+
+.person-slots {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.person-slot {
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid rgba(22, 32, 38, 0.12);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.person-slot.has-error {
+  border-color: var(--accent-red);
+}
+
+.person-slot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.person-number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: rgba(22, 32, 38, 0.08);
+  font: 700 0.8rem/1 var(--display);
+}
+
+.person-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.75rem;
+}
+
+.person-grid label {
+  display: grid;
+  gap: var(--space-1);
+  font: 500 0.8125rem/1.2 var(--display);
+  color: var(--muted);
+}
+
+.person-grid input {
+  width: 100%;
+  height: 2.6rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(22, 32, 38, 0.2);
+  border-radius: var(--radius-sm);
+  background: #fffdf9;
+  color: var(--ink);
+  font: 0.95rem/1.4 var(--body);
+}
+
+.person-grid input:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(60, 109, 203, 0.18);
+}
+
+@media (max-width: 640px) {
+  .person-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Academy additions on top of ../founders/founders.css. */
+
+/* Square corners everywhere except real buttons. Circles (step numbers, check marks) stay round. */
+:root {
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+}
+
+.brand-mark {
+  border-radius: 0;
+}
+
+.button {
+  border-radius: 12px;
+}
+
+.button-large {
+  border-radius: 16px;
+}
+
+.academy-hero .hero-copy {
+  margin-top: var(--space-8);
+  padding-top: 0;
+  border-top: 0;
+}
+
+.academy-hero .hero-copy h1 {
+  margin-top: var(--space-4);
+}
+
+.event-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0 0 var(--space-4);
+  font: 600 0.9375rem/1.3 var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+.event-line strong {
+  font-weight: 800;
+  color: var(--accent-red);
+}
+
+/* Green text whose fill drifts through nearby hues; lightness and saturation stay fixed. */
+.open-status {
+  display: inline-block;
+  margin: var(--space-8) 0 0;
+  font: 700 1rem/1.3 var(--display);
+  color: hsl(140, 60%, 32%);
+  background: linear-gradient(90deg,
+    hsl(120, 60%, 32%), hsl(150, 60%, 32%), hsl(170, 60%, 32%), hsl(150, 60%, 32%), hsl(120, 60%, 32%));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: open-status-hue 6s linear infinite;
+}
+
+.open-status + .hero-actions {
+  margin-top: var(--space-3);
+}
+
+@keyframes open-status-hue {
+  from { background-position: 0% 0; }
+  to { background-position: 200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open-status {
+    animation: none;
+  }
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-4);
+}
+
+.role-card {
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--panel-strong);
+  border-top: 4px solid var(--accent-blue);
+}
+
+.role-card:nth-child(3n + 2) {
+  border-top-color: var(--accent-red);
+}
+
+.role-card:nth-child(3n) {
+  border-top-color: var(--accent-gold);
+}
+
+.role-card h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.role-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.open-status.is-not-open {
+  background: none;
+  color: var(--muted);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+/* Thin darker stroke so the primary button reads as a button. */
+.button-primary,
+.button-primary:hover,
+.button-primary:focus-visible {
+  border: 0.5px solid #6e2219;
+}
+
+/* Preview-only additions: the draft banner, view switching, and the feedback panel. */
+
+:root {
+  color-scheme: light;
+}
+
+.preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--navy);
+  color: #fff;
+}
+
+.preview-bar .shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-6);
+  padding-block: var(--space-3);
+}
+
+.preview-bar p {
+  margin: 0;
+  flex: 1 1 22rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.preview-bar strong {
+  color: var(--accent-gold);
+}
+
+.preview-tabs {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.preview-tabs a {
+  padding: var(--space-2) var(--space-3);
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  font: 600 0.9375rem/1 var(--display);
+  border-bottom: 3px solid transparent;
+}
+
+.preview-tabs a[aria-current="page"] {
+  color: #fff;
+  border-bottom-color: var(--accent-gold);
+}
+
+.preview-bar .button {
+  padding: var(--space-3) var(--space-5);
+}
+
+.view[hidden] {
+  display: none !important;
+}
+
+/* The landing hero sat under a site nav; keep the same breathing room. */
+#view-landing .academy-hero {
+  padding-top: var(--space-6);
+}
+
+/* ---------- feedback panel ---------- */
+
+.fb {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(26rem, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: #fbf8f2;
+  border-left: 1px solid var(--line);
+  box-shadow: -18px 0 40px rgba(22, 32, 38, 0.18);
+}
+
+.fb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  background: var(--navy);
+  color: #fff;
+}
+
+.fb-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  text-transform: none;
+}
+
+.fb-close {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: #fff;
+  font: 600 0.9375rem/1 var(--display);
+  padding: var(--space-3);
+  cursor: pointer;
+}
+
+.fb-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+}
+
+.fb-body form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.fb-body label {
+  display: grid;
+  gap: var(--space-2);
+  font: 600 0.9375rem/1.3 var(--display);
+}
+
+.fb-body select,
+.fb-body textarea {
+  width: 100%;
+  font: 400 1rem/1.45 var(--body);
+  padding: var(--space-3);
+  border: 1px solid rgba(22, 32, 38, 0.25);
+  background: #fff;
+  color: var(--ink);
+}
+
+.fb-body textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.fb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.fb-status {
+  margin: 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.fb-status.is-error {
+  color: var(--accent-red);
+}
+
+.fb-list-title {
+  margin: var(--space-8) 0 var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
+}
+
+.fb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fb-list li {
+  padding: var(--space-3) var(--space-4);
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.fb-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-1);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.fb-meta strong {
+  color: var(--ink);
+}
+
+.fb-text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.fb-delete {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-left: auto;
+  color: var(--accent-red);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fb-empty {
+  color: var(--muted);
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .fb {
+    top: auto;
+    height: 85vh;
+    width: 100vw;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.fb-body input[type="text"] {
+  width: 100%;
+  font: 400 1rem/1.45 var(--body);
+  padding: var(--space-3);
+  border: 1px solid rgba(22, 32, 38, 0.25);
+  background: #fff;
+  color: var(--ink);
+}
+
+.fb-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div class="shell">
+      <p><strong>Draft for review.</strong> Applications are not open: nothing you type in the application is sent, and required fields are not enforced. On step 1, switch between player and volunteer to see both versions.</p>
+      <nav class="preview-tabs" aria-label="Preview pages">
+        <a href="#landing" data-view="landing">Landing page</a>
+        <a href="#application" data-view="application">Application</a>
+      </nav>
+      <button class="button button-primary" type="button" id="fb-open">Give feedback</button>
+    </div>
+  </div>
+
+  <div class="view" id="view-landing">
+
+  
+
+  <main class="shell">
+    <header class="hero academy-hero">
+      <div class="hero-copy">
+        <div>
+          <p class="eyebrow">Team USA Academy</p>
+          <h1>Build Team USA <em>together.</em></h1>
+        </div>
+        <div>
+          <p class="event-line" aria-label="Event">
+            <strong data-event="name">WTC</strong>
+            <span data-event="city">Kraków, Poland</span>
+            <span data-event="month">September</span>
+          </p>
+          <p class="lede">The Academy brings Kill Team players from across the country together to practice, push each other, and get a team ready for <span data-event="name">WTC</span> in <span data-event="city-short">Kraków</span>. Play, coach, scout, organize, or pack the swag bags.</p>
+          <p class="open-status" id="window-status" role="status">Applications are open</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#application">Apply to the Academy</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="band" aria-labelledby="ask-title">
+      <div class="section-heading">
+        <h2 id="ask-title">Getting ready together</h2>
+        <p>Players who want to travel with the team in September plan around three things. The application asks about each one, and "not sure yet" is a fine answer.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <div class="pillar-number">01</div>
+          <h3>Make the trip</h3>
+          <p>Team USA plays <span data-event="name">WTC</span> in <span data-event="city">Kraków, Poland</span> in <span data-event="month">September</span>. Come play the biggest team event in the world with us.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-number">02</div>
+          <h3>Clear a week</h3>
+          <p>Travel, the event, and the trip home take about a week. Plan for time off work, and a passport that is valid well past the trip.</p>
+        </article>
+        <article class="pillar">
+          <div class="pillar-number">03</div>
+          <h3>Practice as a team</h3>
+          <p>Scrims, pairing practice, and matchup prep with your teammates in the months before the event. Every player practices with two kill teams, so the lineup can change at the last minute.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="band-plain" id="volunteer" aria-labelledby="roles-title">
+      <div class="section-heading">
+        <p class="section-kicker">More ways in</p>
+        <h2 id="roles-title">Help build the team</h2>
+        <p>A team is more than the players at the table. Pick a role on your application. Most can be done from home, and players can take one on too.</p>
+      </div>
+      <div class="role-grid" id="role-grid"></div>
+    </section>
+
+    <section class="band" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="section-kicker">Questions</p>
+        <h2 id="faq-title">Before you apply</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Is this the same as founding a regional team?</summary>
+          <p>No. Regional foundings organize local scenes and have their own application. The Academy is for individual players trying out for Team USA, and for volunteers. You do not need to belong to a region to apply, though tell us if you do.</p>
+        </details>
+        <details>
+          <summary>Do I need to be a top player to join?</summary>
+          <p>No. The Academy is for anyone who wants to get better at team play and help build Team USA. The players who travel to <span data-event="city-short">Kraków</span> are picked from the Academy later in the season, and everyone is held to the same standard. Conduct counts as much as skill.</p>
+        </details>
+        <details>
+          <summary>I am not sure I can travel. Should I still apply?</summary>
+          <p>Yes. Practicing with the Academy is worth it on its own, and knowing early helps the team plan. You can update your answers later by resubmitting.</p>
+        </details>
+        <details>
+          <summary>Can I play and take on a role?</summary>
+          <p>Yes. Apply as a player and pick a role on the volunteer step. Taking a role does not affect who travels, either way.</p>
+        </details>
+        <details>
+          <summary>Do volunteers have to travel?</summary>
+          <p>No. Most roles, such as faction specialist, scrim coordinator, and pairings analyst, are done remotely.</p>
+        </details>
+        <details>
+          <summary>What happens after I apply?</summary>
+          <p>Organizers read every application and reach out on Discord or email to get you plugged in. Your answers are stored privately and never published.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  
+
+  
+  </div>
+
+  <div class="view" id="view-application" hidden>
+
+  
+
+  <div class="shell">
+    <header class="apply-header">
+      <p class="eyebrow">Team USA Academy application</p>
+      <h1>Join the Academy</h1>
+      <p class="lede">Play, help, or both. Your answers save on this device as you go.</p>
+    </header>
+
+    <div class="apply-layout">
+      <ol class="stepper" id="stepper" aria-label="Application steps"></ol>
+      <main>
+        <form class="form-card" id="application-form" novalidate>
+          <div id="step-content" aria-live="polite"></div>
+          <div class="form-nav" id="form-nav">
+            <button class="button" type="button" id="back-button">Back</button>
+            <span class="save-note" id="save-note"></span>
+            <button class="button button-primary" type="submit" id="next-button">Continue</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  
+
+  
+  </div>
+
+  <aside class="fb" id="fb" hidden aria-labelledby="fb-title">
+    <div class="fb-head">
+      <h2 id="fb-title">Feedback</h2>
+      <button class="fb-close" type="button" id="fb-close">Close</button>
+    </div>
+    <div class="fb-body">
+      <form id="fb-form">
+        <label>Your name
+          <input type="text" id="fb-name" maxlength="80" autocomplete="name" placeholder="So we know who to follow up with">
+        </label>
+        <label>About
+          <select id="fb-part"></select>
+        </label>
+        <label>Your feedback
+          <textarea id="fb-text" maxlength="4000" placeholder="What works, what is confusing, what is missing…"></textarea>
+        </label>
+        <div class="fb-actions">
+          <button class="button button-primary" type="submit" id="fb-send">Send feedback</button>
+          <button class="button" type="button" id="fb-copy">Copy text</button>
+        </div>
+        <p class="fb-status" id="fb-status" role="status"></p>
+        <p class="fb-note">Feedback goes privately to the organizers. Send as many notes as you like.</p>
+      </form>
+      <h3 class="fb-list-title">You have sent <span id="fb-count"></span></h3>
+      <ol class="fb-list" id="fb-list"></ol>
+    </div>
+  </aside>
+
+  <script>
+// Settings for the Team USA Academy landing page and application.
+// Edit this file to change the event details, the application window, or submission handling.
+window.academyConfig = {
+  // The event Team USA is selected for. Used in the questions and on the landing page.
+  event: {
+    name: 'WTC 2027',
+    city: 'Kraków, Poland',
+    month: 'September 2027',
+  },
+
+  // Leave `closes` empty to show applications as open with no deadline.
+  applicationWindow: {
+    opens: '2026-12-01',
+    closes: '',
+  },
+
+  submission: {
+    // Same Firebase project as the Regional Founders application, but a separate private
+    // collection. Access is controlled by founders-backend/firestore.rules.
+    // Remove `firebase` to switch submission off: applicants are then offered a download instead.
+    firebase: {
+      projectId: 'usa-killteam-founders',
+      appId: '1:899159101719:web:6cbdfe5bcf50e5c5a42752',
+      apiKey: 'AIzaSyD_H_R2M-I8cEE-0IFhyLJ9vK6ILwjar5k',
+      authDomain: 'usa-killteam-founders.firebaseapp.com',
+    },
+    applicationsCollection: 'academyApplications',
+    // Shown on the confirmation screen when submission is switched off.
+    contactNote: 'Send the downloaded file to the USA Killteam organizers in the project Discord.',
+  },
+};
+
+  </script>
+  <script>
+// Question set for the Team USA Academy application.
+//
+// Each step holds fields. A field can be shown conditionally with `showIf(answers)`.
+// Supported types: text, email, textarea, select, radio, checkboxes, consent.
+// Event details come from academy-config.js, which must load first.
+(function () {
+  const event = window.academyConfig?.event ?? { name: 'WTC', city: 'Kraków, Poland', month: 'September' };
+  const isPlayer = (answers) => answers.applyingAs === 'player';
+  const isVolunteerOnly = (answers) => answers.applyingAs === 'volunteer';
+  const wantsToVolunteer = (answers) => isVolunteerOnly(answers) || ['yes', 'maybe'].includes(answers.volunteerInterest);
+  const picked = (answers, role) => wantsToVolunteer(answers) && (answers.volunteerRoles ?? []).includes(role);
+
+  window.academyApplication = {
+    // Roles offered on the volunteer step and described on the landing page.
+    volunteerRoles: [
+      { value: 'faction-specialist', label: 'Faction specialist', description: 'Know a faction inside out. Brief the team on its threats, its tricks, and how to play into it.' },
+      { value: 'scrim-coordinator', label: 'Scrim coordinator', description: 'Schedule practice scrims, match opponents, and keep results and notes in one place.' },
+      { value: 'pairings-analyst', label: 'Pairings analyst', description: 'Help the captain prepare matchup tables and run pairing practice.' },
+      { value: 'logistics', label: 'Travel & logistics', description: `Help the team plan flights, rooms, and getting around ${event.city.split(',')[0]}.` },
+      { value: 'swag', label: 'Chief swag bag person', description: `Put together the swag bags Team USA hands out at ${event.name}: gifts for opponents, team gear, and getting it all to ${event.city.split(',')[0]}.` },
+      { value: 'mentor', label: 'Academy mentor', description: 'Coach newer players in the Academy and give them honest game feedback.' },
+      { value: 'other', label: 'Something else', description: 'Tell us what you would like to help with.' },
+    ],
+
+    steps: [
+      {
+        id: 'track',
+        title: 'How you want to help',
+        intro: 'Join as a player to practice with the Academy and aim for the team that travels, or join to help build the team behind the scenes. Players can take on a role too.',
+        fields: [
+          {
+            id: 'applyingAs',
+            type: 'radio',
+            label: 'How do you want to join?',
+            required: true,
+            options: [
+              { value: 'player', label: `As a player: practice with the Academy and aim for ${event.name}` },
+              { value: 'volunteer', label: 'As a volunteer: help build the team behind the scenes' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'about',
+        title: 'About you',
+        intro: 'How we reach you, and how we match you to your event results.',
+        fields: [
+          { id: 'fullName', type: 'text', label: 'Your name', required: true },
+          { id: 'email', type: 'email', label: 'Email', required: true },
+          { id: 'discord', type: 'text', label: 'Discord handle', placeholder: 'e.g. @handle', required: true },
+          {
+            id: 'bcpEmail',
+            type: 'email',
+            label: 'Best Coast Pairings (BCP) email',
+            help: 'The email on your BCP account, so we can find your event results. Leave it blank if it is the same as above.',
+          },
+          { id: 'homeCity', type: 'text', label: 'City and state', placeholder: 'e.g. Columbus, OH', required: true },
+          {
+            id: 'regionalGroup',
+            type: 'text',
+            label: 'Regional team or local group, if you have one',
+            placeholder: 'e.g. Great Lakes Kill Team',
+          },
+        ],
+      },
+      {
+        id: 'experience',
+        title: 'Your Kill Team',
+        intro: 'Tell us how you play. There is no minimum: the Academy is here to help everyone get better.',
+        fields: [
+          {
+            id: 'yearsPlaying',
+            type: 'select',
+            label: 'How long have you played Kill Team?',
+            required: true,
+            options: [
+              { value: 'under-1', label: 'Less than a year' },
+              { value: '1-2', label: '1–2 years' },
+              { value: '3-5', label: '3–5 years' },
+              { value: '5-plus', label: 'More than 5 years' },
+            ],
+          },
+          {
+            id: 'mainFaction',
+            type: 'text',
+            label: 'Main kill team',
+            placeholder: 'The team you would most want to take to WTC',
+            required: true,
+            showIf: isPlayer,
+          },
+          {
+            id: 'secondFaction',
+            type: 'text',
+            label: 'Second kill team',
+            help: 'Every player practices with two kill teams, so the lineup can change at the last minute. Leave it blank if you have not picked one yet.',
+            placeholder: 'Your backup team',
+            showIf: isPlayer,
+          },
+          {
+            id: 'otherFactions',
+            type: 'textarea',
+            label: 'Other kill teams you play or know well',
+            rows: 2,
+          },
+          {
+            id: 'eventResults',
+            type: 'textarea',
+            label: 'Recent event results',
+            help: 'Majors, GTs, RTTs, Golden Tickets, rankings. A rough list is fine.',
+            rows: 3,
+            showIf: isPlayer,
+          },
+          {
+            id: 'teamEventExperience',
+            type: 'checkboxes',
+            label: 'Which team events have you played in?',
+            help: 'Select all that apply.',
+            required: true,
+            showIf: isPlayer,
+            // Ticking this clears the others, and ticking any other clears it.
+            exclusiveOption: 'none',
+            options: [
+              { value: 'wtc', label: 'WTC' },
+              { value: 'avtt', label: 'AVTT' },
+              { value: 'other-team', label: 'Other team events' },
+              { value: 'none', label: 'None yet' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'availability',
+        title: `${event.name} & commitments`,
+        intro: `Team USA plays ${event.name} in ${event.city} in ${event.month}. Be honest here: a "not sure" today is fine, and it helps us plan.`,
+        fields: [
+          {
+            id: 'canAttendWtc',
+            type: 'radio',
+            label: `Can you make it to ${event.city} in ${event.month}?`,
+            required: true,
+            showIf: isPlayer,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'likely', label: 'Likely, still confirming' },
+              { value: 'unsure', label: 'Not sure yet' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'weekOff',
+            type: 'radio',
+            label: 'Are you willing to take a week off work for travel?',
+            help: 'Travel, the event, and recovery take about a week.',
+            required: true,
+            showIf: isPlayer,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'needs-approval', label: 'Yes, but it needs approval from work' },
+              { value: 'not-applicable', label: 'No conflict: not working, or my schedule is flexible' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'practiceCommitment',
+            type: 'radio',
+            label: `If you make the traveling team, are you willing to commit to practice leading up to ${event.name}?`,
+            help: 'Scrims with teammates, pairing practice, and matchup prep in the months before the event.',
+            required: true,
+            showIf: isPlayer,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'limited', label: 'Yes, with limits' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'twoTeams',
+            type: 'radio',
+            label: 'Are you willing to practice with two kill teams, in case of last-minute changes?',
+            help: 'Every player prepares a main team and a second team, so the lineup can change late if it has to.',
+            required: true,
+            showIf: isPlayer,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'unsure', label: 'Not sure yet' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'practiceHours',
+            type: 'select',
+            label: 'Roughly how many hours a week could you practice?',
+            required: true,
+            showIf: (answers) => isPlayer(answers) && ['yes', 'limited'].includes(answers.practiceCommitment),
+            options: [
+              { value: '1-2', label: '1–2 hours' },
+              { value: '3-5', label: '3–5 hours' },
+              { value: '6-10', label: '6–10 hours' },
+              { value: '10-plus', label: 'More than 10 hours' },
+            ],
+          },
+          {
+            id: 'passport',
+            type: 'radio',
+            label: `Do you have a passport valid at least three months past ${event.month}?`,
+            help: 'Poland is in the Schengen Area, which needs that much validity left on arrival.',
+            required: true,
+            showIf: isPlayer,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'will-get', label: 'No, but I will get one' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'volunteerAtWtc',
+            type: 'radio',
+            label: `Do you plan to be at ${event.name} in ${event.city}?`,
+            help: 'Most volunteer roles can be done from home.',
+            required: true,
+            showIf: isVolunteerOnly,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'maybe', label: 'Maybe' },
+              { value: 'remote', label: 'No, I will help remotely' },
+            ],
+          },
+          {
+            id: 'availabilityNotes',
+            type: 'textarea',
+            label: 'Anything that affects your availability?',
+            help: 'Blackout dates, work travel, family plans, time zone.',
+            rows: 3,
+          },
+        ],
+      },
+      {
+        id: 'volunteer',
+        title: 'Volunteer roles',
+        intro: 'Team USA needs more than its players. These roles keep the team prepared, organized, and visible.',
+        fields: [
+          {
+            id: 'volunteerInterest',
+            type: 'radio',
+            label: 'Would you also be interested in volunteering for a support role?',
+            help: 'Taking a role does not affect who travels, either way.',
+            required: true,
+            showIf: isPlayer,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'maybe', label: 'Maybe' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'volunteerRoles',
+            type: 'checkboxes',
+            label: 'Which roles interest you?',
+            help: 'Select all that apply.',
+            required: true,
+            showIf: wantsToVolunteer,
+            options: null, // filled from volunteerRoles below
+          },
+          {
+            id: 'specialistFactions',
+            type: 'text',
+            label: 'Which kill teams could you be a specialist for?',
+            required: true,
+            showIf: (answers) => picked(answers, 'faction-specialist'),
+          },
+          {
+            id: 'rolesOther',
+            type: 'text',
+            label: 'What else would you like to help with?',
+            required: true,
+            showIf: (answers) => picked(answers, 'other'),
+          },
+          {
+            id: 'volunteerHours',
+            type: 'select',
+            label: 'Roughly how many hours a week could you give?',
+            required: true,
+            showIf: wantsToVolunteer,
+            options: [
+              { value: '1-2', label: '1–2 hours' },
+              { value: '3-5', label: '3–5 hours' },
+              { value: '6-plus', label: '6 hours or more' },
+            ],
+          },
+          {
+            id: 'volunteerExperience',
+            type: 'textarea',
+            label: 'Any relevant experience?',
+            help: 'Running events or leagues, content, coaching, spreadsheets, anything that helps.',
+            rows: 3,
+            showIf: wantsToVolunteer,
+          },
+        ],
+      },
+      {
+        id: 'commitments',
+        title: 'Commitments',
+        intro: 'The shared expectations for everyone in the program.',
+        fields: [
+          { id: 'anythingElse', type: 'textarea', label: 'Anything else we should know?', rows: 3 },
+          {
+            id: 'commitConduct',
+            type: 'consent',
+            label: 'I will follow the national conduct expectations. Conduct carries the same weight as skill.',
+            required: true,
+          },
+          {
+            id: 'commitNoGuarantee',
+            type: 'consent',
+            label: `I understand the players who travel to ${event.name} are picked from the Academy later in the season.`,
+            required: true,
+            showIf: isPlayer,
+          },
+        ],
+      },
+    ],
+  };
+
+  const rolesField = window.academyApplication.steps
+    .flatMap((step) => step.fields)
+    .find((field) => field.id === 'volunteerRoles');
+  rolesField.options = window.academyApplication.volunteerRoles.map(({ value, label }) => ({ value, label }));
+})();
+
+  </script>
+  <script>
+// Fills the Academy landing page from academy-config.js and the question set.
+(function () {
+  const config = window.academyConfig ?? {};
+  const event = config.event ?? {};
+  const roles = window.academyApplication?.volunteerRoles ?? [];
+
+  const eventText = {
+    name: event.name,
+    city: event.city,
+    'city-short': event.city?.split(',')[0],
+    month: event.month,
+  };
+  document.querySelectorAll('[data-event]').forEach((node) => {
+    const value = eventText[node.dataset.event];
+    if (value) node.textContent = value;
+  });
+
+  const grid = document.getElementById('role-grid');
+  roles.filter((role) => role.value !== 'other').forEach((role) => {
+    const card = document.createElement('article');
+    card.className = 'role-card';
+    const title = document.createElement('h3');
+    title.textContent = role.label;
+    const body = document.createElement('p');
+    body.textContent = role.description;
+    card.append(title, body);
+    grid.append(card);
+  });
+
+  const status = document.getElementById('window-status');
+  const { opens, closes } = config.applicationWindow ?? {};
+  const today = new Date().toISOString().slice(0, 10);
+  const fmt = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  if (opens && today < opens) {
+    status.textContent = `Applications open ${fmt(opens)}`;
+    status.classList.add('is-not-open');
+  } else if (closes && today > closes) {
+    status.textContent = 'Applications are closed for this season';
+    status.classList.add('is-not-open');
+    document.querySelectorAll('a[href^="./apply.html"]').forEach((link) => link.classList.remove('button-primary'));
+  } else {
+    status.textContent = closes ? `Applications open until ${fmt(closes)}` : 'Applications are open';
+  }
+})();
+
+  </script>
+  <script>
+(function () {
+  const config = window.academyConfig ?? {};
+  const questions = window.academyApplication;
+  const store = window.AcademyStore;
+  const DRAFT_KEY = 'wtc-academy-preview-draft';
+  const SCHEMA_VERSION = 1;
+
+  const form = document.getElementById('application-form');
+  const content = document.getElementById('step-content');
+  const stepper = document.getElementById('stepper');
+  const backButton = document.getElementById('back-button');
+  const nextButton = document.getElementById('next-button');
+  const saveNote = document.getElementById('save-note');
+  const formNav = document.getElementById('form-nav');
+
+  const REVIEW_STEP = { id: 'review', title: 'Review & submit', fields: [] };
+  const steps = [...questions.steps, REVIEW_STEP];
+  const allFields = questions.steps.flatMap((step) => step.fields);
+  // Fields whose value changes which other fields are shown; changing them re-renders the step.
+  const DEPENDENCY_FIELDS = new Set(['applyingAs', 'practiceCommitment', 'volunteerInterest', 'volunteerRoles']);
+
+  let state = loadState();
+  let saveTimer = null;
+
+  // ---------- persistence ----------
+
+  function freshState() {
+    return { answers: {}, stepIndex: 0, maxVisited: 0, status: 'draft', submission: null, deliveredId: null, submitFailed: false };
+  }
+
+  function loadState() {
+    let saved = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null');
+    } catch {
+      saved = null;
+    }
+    const next = saved && typeof saved === 'object' ? { ...freshState(), ...saved } : freshState();
+    const requested = new URLSearchParams(window.location.search).get('as');
+    if (!next.answers.applyingAs && ['player', 'volunteer'].includes(requested)) {
+      next.answers.applyingAs = requested;
+    }
+    next.stepIndex = Math.min(next.stepIndex, steps.length - 1);
+    return next;
+  }
+
+  function saveState({ immediate = false } = {}) {
+    clearTimeout(saveTimer);
+    const write = () => {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
+        const time = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        saveNote.textContent = `Saved on this device at ${time}`;
+      } catch {
+        saveNote.textContent = 'This browser is not saving drafts, so finish in one sitting.';
+      }
+    };
+    if (immediate) write();
+    else saveTimer = setTimeout(write, 400);
+  }
+
+  // ---------- helpers ----------
+
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isVisible(field, answers = state.answers) {
+    return !field.showIf || field.showIf(answers);
+  }
+
+  function visibleFields(step) {
+    return step.fields.filter((field) => isVisible(field));
+  }
+
+  function isEmpty(value) {
+    if (value === undefined || value === null) return true;
+    if (typeof value === 'string') return value.trim() === '';
+    if (Array.isArray(value)) return value.length === 0;
+    return false;
+  }
+
+  function slugify(value) {
+    return String(value ?? '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+      .slice(0, 40) || 'application';
+  }
+
+  function generateId() {
+    const date = new Date();
+    const stamp = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const random = Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => alphabet[n % alphabet.length]).join('');
+    return `WTCA-${stamp}-${random}`;
+  }
+
+  // ---------- field rendering ----------
+
+  function labelHtml(field, tag = 'label') {
+    const forAttr = tag === 'label' ? ` for="field-${field.id}"` : '';
+    const required = field.required ? '<span class="required-mark" aria-hidden="true">*</span>' : '';
+    return `<${tag}${forAttr}>${escapeHtml(field.label)}${required}</${tag}>`;
+  }
+
+  function helpHtml(field) {
+    return field.help ? `<p class="field-help" id="help-${field.id}">${escapeHtml(field.help)}</p>` : '';
+  }
+
+  function describedBy(field) {
+    return field.help ? ` aria-describedby="help-${field.id}"` : '';
+  }
+
+  function renderInputField(field) {
+    const value = state.answers[field.id] ?? '';
+    const type = field.type === 'email' ? 'email' : 'text';
+    const extras = [
+      field.placeholder ? `placeholder="${escapeHtml(field.placeholder)}"` : '',
+      type === 'email' ? 'autocomplete="email"' : '',
+      field.id === 'fullName' ? 'autocomplete="name"' : '',
+    ].join(' ');
+    return `
+      <div class="field" data-field="${field.id}">
+        ${labelHtml(field)}
+        ${helpHtml(field)}
+        <input id="field-${field.id}" name="${field.id}" type="${type}" value="${escapeHtml(value)}" ${extras}${describedBy(field)}>
+      </div>
+    `;
+  }
+
+  function renderTextarea(field) {
+    return `
+      <div class="field" data-field="${field.id}">
+        ${labelHtml(field)}
+        ${helpHtml(field)}
+        <textarea id="field-${field.id}" name="${field.id}" rows="${field.rows ?? 3}"${describedBy(field)}>${escapeHtml(state.answers[field.id] ?? '')}</textarea>
+      </div>
+    `;
+  }
+
+  function renderSelect(field) {
+    const value = state.answers[field.id] ?? '';
+    const options = field.options.map((option) => (
+      `<option value="${option.value}" ${value === option.value ? 'selected' : ''}>${escapeHtml(option.label)}</option>`
+    )).join('');
+    return `
+      <div class="field" data-field="${field.id}">
+        ${labelHtml(field)}
+        ${helpHtml(field)}
+        <select id="field-${field.id}" name="${field.id}"${describedBy(field)}>
+          <option value="">Choose one&hellip;</option>
+          ${options}
+        </select>
+      </div>
+    `;
+  }
+
+  function renderChoices(field) {
+    const multiple = field.type === 'checkboxes';
+    const value = state.answers[field.id] ?? (multiple ? [] : '');
+    const options = field.options.map((option) => {
+      const checked = multiple ? value.includes(option.value) : value === option.value;
+      return `
+        <label class="choice">
+          <input type="${multiple ? 'checkbox' : 'radio'}" name="${field.id}" value="${option.value}" ${checked ? 'checked' : ''}>
+          <span>${escapeHtml(option.label)}</span>
+        </label>
+      `;
+    }).join('');
+    const inline = field.options.length <= 3 && field.options.every((option) => option.label.length < 28);
+    return `
+      <fieldset class="field" data-field="${field.id}">
+        ${labelHtml(field, 'legend')}
+        ${helpHtml(field)}
+        <div class="choice-list${inline ? ' is-inline' : ''}">${options}</div>
+      </fieldset>
+    `;
+  }
+
+  function renderConsent(field) {
+    const checked = state.answers[field.id] === true;
+    return `
+      <div class="field" data-field="${field.id}">
+        <div class="choice-list">
+          <label class="choice">
+            <input type="checkbox" name="${field.id}" data-consent ${checked ? 'checked' : ''}>
+            <span>${escapeHtml(field.label)}${field.required ? '<span class="required-mark" aria-hidden="true">*</span>' : ''}</span>
+          </label>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderField(field) {
+    switch (field.type) {
+      case 'text':
+      case 'email': return renderInputField(field);
+      case 'textarea': return renderTextarea(field);
+      case 'select': return renderSelect(field);
+      case 'radio':
+      case 'checkboxes': return renderChoices(field);
+      case 'consent': return renderConsent(field);
+      default: return '';
+    }
+  }
+
+  // ---------- events ----------
+
+  function readFieldValue(target) {
+    if (target.dataset.consent !== undefined) return target.checked;
+    if (target.type === 'checkbox') {
+      return [...content.querySelectorAll(`input[name="${target.name}"]:checked`)].map((input) => input.value);
+    }
+    return target.value;
+  }
+
+  function onFieldInput(event) {
+    const target = event.target;
+    if (!target.name) return;
+    let value = readFieldValue(target);
+    const field = allFields.find((f) => f.id === target.name && f.exclusiveOption);
+    if (field && target.type === 'checkbox' && target.checked) {
+      value = target.value === field.exclusiveOption
+        ? [field.exclusiveOption]
+        : value.filter((v) => v !== field.exclusiveOption);
+      content.querySelectorAll(`input[name="${target.name}"]`).forEach((input) => {
+        input.checked = value.includes(input.value);
+      });
+    }
+    state.answers[target.name] = value;
+    clearFieldError(target.name);
+    saveState();
+  }
+
+  function onFieldChange(event) {
+    onFieldInput(event);
+    if (!DEPENDENCY_FIELDS.has(event.target.name)) return;
+    const scrollY = window.scrollY;
+    const { name, value, type } = event.target;
+    renderStep({ keepScroll: true });
+    window.scrollTo(0, scrollY);
+    const selector = type === 'radio' || type === 'checkbox'
+      ? `[name="${name}"][value="${CSS.escape(value)}"]`
+      : `[name="${name}"]`;
+    content.querySelector(selector)?.focus({ preventScroll: true });
+  }
+
+  content.addEventListener('input', onFieldInput);
+  content.addEventListener('change', onFieldChange);
+
+  // ---------- validation ----------
+
+  function clearFieldError(fieldId) {
+    const wrapper = content.querySelector(`[data-field="${fieldId}"]`);
+    if (!wrapper) return;
+    wrapper.classList.remove('has-error');
+    wrapper.querySelector('.field-error')?.remove();
+  }
+
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  function fieldError(field) {
+    const value = state.answers[field.id];
+    if (field.type === 'consent') {
+      return field.required && value !== true ? 'Please confirm to continue.' : '';
+    }
+    if (field.required && isEmpty(value)) {
+      if (field.type === 'checkboxes') return 'Choose at least one.';
+      if (field.type === 'radio' || field.type === 'select') return 'Choose an option.';
+      return 'This one is required.';
+    }
+    if (!isEmpty(value) && field.type === 'email' && !EMAIL_PATTERN.test(value.trim())) {
+      return 'Enter a valid email address.';
+    }
+    return '';
+  }
+
+  function stepErrors(step) {
+    return visibleFields(step)
+      .map((field) => ({ field, message: fieldError(field) }))
+      .filter((entry) => entry.message);
+  }
+
+  function showErrors(errors) {
+    errors.forEach(({ field, message }) => {
+      const wrapper = content.querySelector(`[data-field="${field.id}"]`);
+      if (!wrapper) return;
+      wrapper.classList.add('has-error');
+      wrapper.querySelector('.field-error')?.remove();
+      const note = document.createElement('p');
+      note.className = 'field-error';
+      note.setAttribute('role', 'alert');
+      note.textContent = message;
+      wrapper.appendChild(note);
+    });
+    const first = content.querySelector('.has-error');
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      first.querySelector('input, textarea, select, button')?.focus({ preventScroll: true });
+    }
+  }
+
+  function firstIncompleteStep() {
+    return questions.steps.findIndex((step) => stepErrors(step).length > 0);
+  }
+
+  // ---------- review ----------
+
+  function formatAnswer(field) {
+    const value = state.answers[field.id];
+    if (field.type === 'consent') return value ? 'Yes' : 'No';
+    if (isEmpty(value)) return '<span class="review-empty">Not answered</span>';
+    if (field.type === 'select' || field.type === 'radio') {
+      return escapeHtml(field.options.find((option) => option.value === value)?.label ?? value);
+    }
+    if (field.type === 'checkboxes') {
+      return escapeHtml(value.map((v) => field.options.find((option) => option.value === v)?.label ?? v).join(', '));
+    }
+    return escapeHtml(value);
+  }
+
+  function renderReview() {
+    const sections = questions.steps.map((step, index) => {
+      const rows = visibleFields(step)
+        .map((field) => `<dt>${escapeHtml(field.label)}</dt><dd>${formatAnswer(field)}</dd>`)
+        .join('');
+      if (!rows) return '';
+      return `
+        <section class="review-section">
+          <header>
+            <h3>${escapeHtml(step.title)}</h3>
+            <button type="button" class="link-button" data-goto="${index}">Edit</button>
+          </header>
+          <dl>${rows}</dl>
+        </section>
+      `;
+    }).join('');
+
+    return `
+      <p class="section-kicker">Step ${steps.length} of ${steps.length}</p>
+      <h2>Review &amp; submit</h2>
+      <p class="step-intro">Check your answers before you send them. Organizers review every application and follow up on Discord or email.</p>
+      ${sections}
+      <div class="privacy-notice">
+        <h3>What happens to your answers</h3>
+        <ul>
+          <li>Your application is sent to the USA Killteam organizers and stored privately. Only organizers can read it.</li>
+          <li>Nothing you enter here is published.</li>
+          <li>Organizers may use your BCP email to look up your event results.</li>
+        </ul>
+      </div>
+    `;
+  }
+
+  // ---------- submission ----------
+
+  function buildSubmission() {
+    const answers = {};
+    allFields.filter((field) => isVisible(field)).forEach((field) => {
+      const value = state.answers[field.id];
+      if (!isEmpty(value) || field.type === 'consent') answers[field.id] = typeof value === 'string' ? value.trim() : value;
+    });
+    return {
+      id: generateId(),
+      schemaVersion: SCHEMA_VERSION,
+      submittedAt: new Date().toISOString(),
+      answers,
+    };
+  }
+
+  function downloadSubmission(submission) {
+    const blob = new Blob([JSON.stringify(submission, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `wtc-usa-academy-${slugify(submission.answers.fullName)}-${submission.id}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function submitApplication() {
+    const submission = buildSubmission();
+    state.submission = submission;
+
+    if (!store.isConfigured()) {
+      state.status = 'saved';
+      saveState({ immediate: true });
+      renderConfirmation();
+      return;
+    }
+
+    nextButton.disabled = true;
+    nextButton.textContent = 'Submitting…';
+    try {
+      // An edited application is stored as a new record that points at the one it replaces.
+      await store.submitApplication(submission, { replaces: state.deliveredId });
+    } catch (error) {
+      nextButton.disabled = false;
+      state.submitFailed = true;
+      saveState({ immediate: true });
+      renderStep({ keepScroll: true });
+      const notice = document.createElement('div');
+      notice.className = 'notice is-error';
+      notice.setAttribute('role', 'alert');
+      notice.innerHTML = 'We could not send your application. Your answers are still saved on this device. Check your connection and try again, or <button type="button" class="link-button" data-download>download your application</button> and send it to the organizers.';
+      content.appendChild(notice);
+      notice.querySelector('[data-download]').addEventListener('click', () => downloadSubmission(submission));
+      notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      console.error('Application submission failed', error);
+      return;
+    }
+
+    nextButton.disabled = false;
+    state.status = 'submitted';
+    state.deliveredId = submission.id;
+    state.submitFailed = false;
+    saveState({ immediate: true });
+    renderConfirmation();
+  }
+
+  function renderConfirmation() {
+    const { submission, status } = state;
+    const delivered = status === 'submitted';
+    const asPlayer = submission?.answers?.applyingAs === 'player';
+    stepper.innerHTML = '';
+    formNav.hidden = true;
+    content.innerHTML = `
+      <div class="confirmation">
+        <div class="confirmation-badge" aria-hidden="true">&check;</div>
+        <h2>${delivered ? 'Application received' : 'Application ready to send'}</h2>
+        <p>${delivered
+          ? `Welcome aboard. Thanks for ${asPlayer ? 'joining the Academy' : 'helping build Team USA'}. Organizers will reach out on Discord or email to get you plugged in.`
+          : 'Online submission is not open yet, so your application is saved on this device. Download it and send it to the organizers.'}</p>
+        <div class="app-id">${escapeHtml(submission?.id ?? '')}</div>
+        ${delivered ? '' : `<div class="notice">${escapeHtml(config.submission?.contactNote ?? 'Send the downloaded file to the USA Killteam organizers.')}</div>`}
+        <div class="confirmation-actions">
+          <button type="button" class="button ${delivered ? '' : 'button-primary'}" data-action="download">${delivered ? 'Download a copy' : 'Download application'}</button>
+          <a class="button" href="./">Back to the Academy</a>
+        </div>
+        <div class="confirmation-actions">
+          <button type="button" class="link-button" data-action="edit">Edit answers</button>
+          <button type="button" class="link-button" data-action="new">Start a new application</button>
+        </div>
+      </div>
+    `;
+
+    content.querySelector('[data-action="download"]').addEventListener('click', () => downloadSubmission(submission));
+    content.querySelector('[data-action="edit"]').addEventListener('click', () => {
+      state.status = 'draft';
+      state.stepIndex = steps.length - 1;
+      saveState({ immediate: true });
+      formNav.hidden = false;
+      renderStep();
+    });
+    content.querySelector('[data-action="new"]').addEventListener('click', () => {
+      if (!window.confirm('Start over with a blank application? This clears the answers saved on this device.')) return;
+      state = freshState();
+      saveState({ immediate: true });
+      formNav.hidden = false;
+      renderStep();
+    });
+  }
+
+  // ---------- step rendering ----------
+
+  function renderStepper() {
+    stepper.innerHTML = steps.map((step, index) => {
+      const done = index < state.stepIndex
+        || (index <= state.maxVisited && index !== state.stepIndex && step !== REVIEW_STEP && stepErrors(step).length === 0);
+      const classes = [index === state.stepIndex ? 'is-current' : '', done ? 'is-done' : ''].join(' ');
+      return `
+        <li class="${classes}">
+          <button type="button" data-goto="${index}" ${index === state.stepIndex ? 'aria-current="step"' : ''}>
+            <span class="step-index">${index + 1}</span>
+            <span class="step-label">${escapeHtml(step.title)}</span>
+          </button>
+        </li>
+      `;
+    }).join('');
+  }
+
+  function renderStep({ keepScroll = false } = {}) {
+    const step = steps[state.stepIndex];
+    renderStepper();
+
+    if (step === REVIEW_STEP) {
+      content.innerHTML = renderReview();
+      nextButton.textContent = state.submitFailed ? 'Try again' : 'Submit application';
+    } else {
+      content.innerHTML = `
+        <p class="section-kicker">Step ${state.stepIndex + 1} of ${steps.length}</p>
+        <h2>${escapeHtml(step.title)}</h2>
+        <p class="step-intro">${escapeHtml(step.intro ?? '')}</p>
+        ${visibleFields(step).map(renderField).join('')}
+      `;
+      nextButton.textContent = state.stepIndex === steps.length - 2 ? 'Review answers' : 'Continue';
+    }
+
+    backButton.hidden = state.stepIndex === 0;
+    if (!keepScroll) {
+      document.querySelector('.apply-layout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function goTo(index) {
+    state.stepIndex = Math.max(0, Math.min(index, steps.length - 1));
+    state.maxVisited = Math.max(state.maxVisited, state.stepIndex);
+    saveState();
+    renderStep();
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const step = steps[state.stepIndex];
+
+    if (step === REVIEW_STEP) {
+      content.querySelector('.preview-sent')?.remove();
+      const notice = document.createElement('div');
+      notice.className = 'notice preview-sent';
+      notice.setAttribute('role', 'status');
+      notice.textContent = 'Preview only: nothing was sent. When the Academy opens, this button sends the application to the organizers.';
+      content.appendChild(notice);
+      notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    goTo(state.stepIndex + 1);
+  });
+
+  backButton.addEventListener('click', () => goTo(state.stepIndex - 1));
+
+  document.addEventListener('click', (event) => {
+    const target = event.target.closest('[data-goto]');
+    if (!target || target.disabled) return;
+    goTo(Number(target.dataset.goto));
+  });
+
+  // ---------- start ----------
+
+  if (state.status === 'submitted' || state.status === 'saved') {
+    renderConfirmation();
+  } else {
+    renderStep({ keepScroll: true });
+  }
+})();
+
+  </script>
+  <script>
+{
+  // ---------- views ----------
+  const views = { landing: document.getElementById('view-landing'), application: document.getElementById('view-application') };
+  function showView() {
+    const name = location.hash === '#application' ? 'application' : 'landing';
+    Object.entries(views).forEach(([key, node]) => { node.hidden = key !== name; });
+    document.querySelectorAll('.preview-tabs a').forEach((a) => {
+      if (a.dataset.view === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', showView);
+  showView();
+
+  // ---------- feedback panel ----------
+  // Notes go to the academyFeedback collection, which the public can add to but never read.
+  // Organizers pull them with npm run academy:feedback in founders-backend.
+  const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
+  const FEEDBACK_COLLECTION = 'academyFeedback';
+  const SENT_KEY = 'wtc-academy-review-sent';
+  const NAME_KEY = 'wtc-academy-review-name';
+  const firebaseConfig = window.academyConfig?.submission?.firebase;
+
+  const panel = document.getElementById('fb');
+  const form = document.getElementById('fb-form');
+  const nameInput = document.getElementById('fb-name');
+  const part = document.getElementById('fb-part');
+  const text = document.getElementById('fb-text');
+  const status = document.getElementById('fb-status');
+  const list = document.getElementById('fb-list');
+  const count = document.getElementById('fb-count');
+  const sendButton = document.getElementById('fb-send');
+
+  const stepTitles = window.academyApplication.steps.map((s) => s.title);
+  const parts = ['General', 'Landing page', ...stepTitles.map((t) => `Application: ${t}`), 'Application: Review & submit'];
+  parts.forEach((p) => { const o = document.createElement('option'); o.value = p; o.textContent = p; part.append(o); });
+
+  const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  let sent = load(SENT_KEY, []);
+  nameInput.value = load(NAME_KEY, '');
+
+  function currentPart() {
+    if (location.hash !== '#application') return 'Landing page';
+    const label = document.querySelector('#stepper [aria-current] .step-label')?.textContent;
+    return label && parts.includes(`Application: ${label}`) ? `Application: ${label}` : 'General';
+  }
+
+  const setStatus = (message, isError = false) => { status.textContent = message; status.classList.toggle('is-error', isError); };
+
+  function drawSent() {
+    count.textContent = sent.length === 1 ? '1 note' : `${sent.length} notes`;
+    if (!sent.length) {
+      list.replaceChildren(Object.assign(document.createElement('li'), { className: 'fb-empty', textContent: 'Nothing yet from this browser.' }));
+      return;
+    }
+    list.replaceChildren(...sent.slice().reverse().map((n) => {
+      const li = document.createElement('li');
+      const meta = document.createElement('div');
+      meta.className = 'fb-meta';
+      const where = document.createElement('strong');
+      where.textContent = n.part;
+      const when = document.createElement('span');
+      when.textContent = new Date(n.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      meta.append(where, when);
+      const p = document.createElement('p');
+      p.className = 'fb-text';
+      p.textContent = n.text;
+      li.append(meta, p);
+      return li;
+    }));
+  }
+  drawSent();
+
+  document.getElementById('fb-open').addEventListener('click', () => {
+    part.value = currentPart();
+    panel.hidden = false;
+    (nameInput.value ? text : nameInput).focus();
+  });
+  document.getElementById('fb-close').addEventListener('click', () => { panel.hidden = true; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') panel.hidden = true; });
+
+  document.getElementById('fb-copy').addEventListener('click', async () => {
+    const body = text.value.trim();
+    if (!body) { setStatus('Write something first.'); return; }
+    try {
+      await navigator.clipboard.writeText(`Academy draft feedback (${part.value}):\n${body}`);
+      setStatus('Copied. Paste it wherever you talk to the organizers.');
+    } catch {
+      setStatus('Copy did not work here. Select the text and copy it yourself.', true);
+    }
+  });
+
+  let connection = null;
+  function connect() {
+    if (!connection) {
+      connection = Promise.all([import(`${SDK}/firebase-app.js`), import(`${SDK}/firebase-firestore-lite.js`)])
+        .then(([app, firestore]) => ({ firestore, db: firestore.getFirestore(app.initializeApp(firebaseConfig, 'academy-review')) }))
+        .catch((error) => { connection = null; throw error; });
+    }
+    return connection;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const body = text.value.trim();
+    if (!body) { setStatus('Write something first.'); return; }
+    const name = nameInput.value.trim().slice(0, 80);
+    save(NAME_KEY, name);
+    if (!firebaseConfig) { setStatus('Sending is switched off. Use Copy text and send it to the organizers.', true); return; }
+    sendButton.disabled = true;
+    setStatus('Sending…');
+    try {
+      const { firestore, db } = await connect();
+      await firestore.addDoc(firestore.collection(db, FEEDBACK_COLLECTION), {
+        name,
+        part: part.value,
+        text: body.slice(0, 4000),
+        createdAt: firestore.serverTimestamp(),
+      });
+      sent.push({ part: part.value, text: body, at: new Date().toISOString() });
+      save(SENT_KEY, sent);
+      drawSent();
+      text.value = '';
+      setStatus('Thanks, your feedback was sent.');
+    } catch (error) {
+      console.error('Feedback failed', error);
+      setStatus('Your feedback was not sent. Check your connection and try again, or use Copy text.', true);
+    } finally {
+      sendButton.disabled = false;
+    }
+  });
+}
+  </script>
+</body>
+</html>
