@@ -1770,6 +1770,67 @@ h4 {
   line-height: 1.4;
 }
 
+/* Kill team pickers: a dropdown that adds to a short list. */
+.pick-list {
+  list-style: none;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.35rem 0.35rem 0.75rem;
+  background: rgba(29, 53, 87, 0.07);
+  border: 1px solid rgba(29, 53, 87, 0.22);
+  line-height: 1.3;
+}
+
+.pick-rank {
+  font-weight: 700;
+  color: var(--accent-red);
+  font-variant-numeric: tabular-nums;
+}
+
+.pick-remove {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.pick-remove:hover,
+.pick-remove:focus-visible {
+  color: var(--accent-red);
+  background: rgba(178, 65, 51, 0.08);
+}
+
+.pick-add {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.pick-add select {
+  flex: 1;
+}
+
+.pick-count {
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Preview-only additions: the draft banner, view switching, and the feedback panel. */
 
 :root {
@@ -2224,6 +2285,57 @@ window.academyConfig = {
   const wantsToVolunteer = (answers) => isVolunteerOnly(answers) || ['yes', 'maybe'].includes(answers.volunteerInterest);
   const picked = (answers, role) => wantsToVolunteer(answers) && (answers.volunteerRoles ?? []).includes(role);
 
+  // Kill teams offered in the team pickers. Copied from docs/team-pairing-teams.js: keep the two in step.
+  const killTeams = [
+    'Angels of Death',
+    'Battleclade',
+    'Blades of Khaine',
+    'Blooded',
+    'Brood Brothers',
+    'Canoptek Circle',
+    'Celestian Insidiants',
+    'Chaos Cult',
+    'Corsair Voidscarred',
+    'Death Korps',
+    'Deathwatch',
+    'Elucidian Starstriders',
+    'Exaction Squad',
+    'Farstalker Kinband',
+    'Fellgor Ravagers',
+    'Gellerpox Infected',
+    'Goremongers',
+    'Hand of the Archon',
+    'Hearthkyn Salvagers',
+    'Hernkyn Yaegirs',
+    'Hierotek Circle',
+    'Hunter Clade',
+    'Imperial Navy Breachers',
+    'Inquisitorial Agents',
+    'Kasrkin',
+    'Kommandos',
+    'Legionaries',
+    'Mandrakes',
+    'Murderwing',
+    'Nemesis Claw',
+    'Novitiates',
+    'Pathfinders',
+    'Phobos Strike Team',
+    'Plague Marines',
+    'Ratlings',
+    'Raveners',
+    'Sanctifiers',
+    'Scout Squad',
+    'Spectre Squad',
+    'Tempestus Aquilons',
+    'Vespid Stingwings',
+    'Void-Dancer Troupe',
+    'Warpcoven',
+    'Wolf Scouts',
+    'Wrecka Krew',
+    'Wyrmblade',
+    'XV26 Stealth Battlesuits',
+  ].map((name) => ({ value: name, label: name }));
+
   window.academyApplication = {
     // Roles offered on the volunteer step and described on the landing page.
     volunteerRoles: [
@@ -2295,26 +2407,25 @@ window.academyConfig = {
             ],
           },
           {
-            id: 'mainFaction',
-            type: 'text',
-            label: 'Main kill team',
-            placeholder: 'The team you would most want to take to WTC',
+            id: 'mainFactions',
+            type: 'picks',
+            label: 'Your main kill teams',
+            help: 'Pick up to three, your first choice first. Every player practices with two kill teams, so the lineup can change at the last minute.',
+            placeholder: 'Add a kill team…',
+            max: 3,
+            ranked: true,
+            options: killTeams,
             required: true,
             showIf: isPlayer,
           },
           {
-            id: 'secondFaction',
-            type: 'text',
-            label: 'Second kill team',
-            help: 'Every player practices with two kill teams, so the lineup can change at the last minute. Leave it blank if you have not picked one yet.',
-            placeholder: 'Your backup team',
-            showIf: isPlayer,
-          },
-          {
-            id: 'otherFactions',
-            type: 'textarea',
-            label: 'Other kill teams you play or know well',
-            rows: 2,
+            id: 'knownFactions',
+            type: 'picks',
+            label: 'Kill teams you know well',
+            help: 'Pick up to ten you play, or know well enough to explain to a teammate.',
+            placeholder: 'Add a kill team…',
+            max: 10,
+            options: killTeams,
           },
           {
             id: 'eventResults',
@@ -2790,8 +2901,40 @@ window.academyConfig = {
     `;
   }
 
+  // A dropdown that adds to a list of up to field.max picks, shown above it in the order picked.
+  function renderPicks(field) {
+    const value = Array.isArray(state.answers[field.id]) ? state.answers[field.id] : [];
+    const full = value.length >= field.max;
+    const picks = value.map((pick, index) => `
+      <li class="pick">
+        ${field.ranked ? `<span class="pick-rank">${index + 1}</span>` : ''}
+        <span class="pick-name">${escapeHtml(pick)}</span>
+        <button type="button" class="pick-remove" data-pick-remove="${field.id}" data-value="${escapeHtml(pick)}" aria-label="Remove ${escapeHtml(pick)}">×</button>
+      </li>
+    `).join('');
+    const options = field.options
+      .filter((option) => !value.includes(option.value))
+      .map((option) => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`)
+      .join('');
+    return `
+      <div class="field" data-field="${field.id}">
+        ${labelHtml(field)}
+        ${helpHtml(field)}
+        ${picks ? `<ol class="pick-list">${picks}</ol>` : ''}
+        <div class="pick-add">
+          <select id="field-${field.id}" name="${field.id}" data-picks ${full ? 'disabled' : ''}${describedBy(field)}>
+            <option value="">${full ? `All ${field.max} picked` : escapeHtml(field.placeholder ?? 'Add one…')}</option>
+            ${options}
+          </select>
+          <span class="pick-count">${value.length} of ${field.max}</span>
+        </div>
+      </div>
+    `;
+  }
+
   function renderField(field) {
     switch (field.type) {
+      case 'picks': return renderPicks(field);
       case 'text':
       case 'email': return renderInputField(field);
       case 'textarea': return renderTextarea(field);
@@ -2815,7 +2958,7 @@ window.academyConfig = {
 
   function onFieldInput(event) {
     const target = event.target;
-    if (!target.name) return;
+    if (!target.name || target.dataset.picks !== undefined) return;
     let value = readFieldValue(target);
     const field = allFields.find((f) => f.id === target.name && f.exclusiveOption);
     if (field && target.type === 'checkbox' && target.checked) {
@@ -2831,7 +2974,25 @@ window.academyConfig = {
     saveState();
   }
 
+  function setPicks(fieldId, picks) {
+    state.answers[fieldId] = picks;
+    clearFieldError(fieldId);
+    saveState();
+    const scrollY = window.scrollY;
+    renderStep({ keepScroll: true });
+    window.scrollTo(0, scrollY);
+    const select = content.querySelector(`[name="${fieldId}"]`);
+    (select && !select.disabled ? select : content.querySelector(`[data-pick-remove="${fieldId}"]`))?.focus({ preventScroll: true });
+  }
+
   function onFieldChange(event) {
+    if (event.target.dataset.picks !== undefined) {
+      const field = allFields.find((f) => f.id === event.target.name);
+      const picks = Array.isArray(state.answers[field.id]) ? state.answers[field.id] : [];
+      const pick = event.target.value;
+      if (pick && !picks.includes(pick) && picks.length < field.max) setPicks(field.id, [...picks, pick]);
+      return;
+    }
     onFieldInput(event);
     if (!DEPENDENCY_FIELDS.has(event.target.name)) return;
     const scrollY = window.scrollY;
@@ -2846,6 +3007,12 @@ window.academyConfig = {
 
   content.addEventListener('input', onFieldInput);
   content.addEventListener('change', onFieldChange);
+  content.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-pick-remove]');
+    if (!button) return;
+    const fieldId = button.dataset.pickRemove;
+    setPicks(fieldId, (state.answers[fieldId] ?? []).filter((pick) => pick !== button.dataset.value));
+  });
 
   // ---------- validation ----------
 
@@ -2864,7 +3031,7 @@ window.academyConfig = {
       return field.required && value !== true ? 'Please confirm to continue.' : '';
     }
     if (field.required && isEmpty(value)) {
-      if (field.type === 'checkboxes') return 'Choose at least one.';
+      if (field.type === 'checkboxes' || field.type === 'picks') return 'Choose at least one.';
       if (field.type === 'radio' || field.type === 'select') return 'Choose an option.';
       return 'This one is required.';
     }
@@ -2911,6 +3078,9 @@ window.academyConfig = {
     if (isEmpty(value)) return '<span class="review-empty">Not answered</span>';
     if (field.type === 'select' || field.type === 'radio') {
       return escapeHtml(field.options.find((option) => option.value === value)?.label ?? value);
+    }
+    if (field.type === 'picks') {
+      return escapeHtml(field.ranked ? value.map((pick, index) => `${index + 1}. ${pick}`).join(', ') : value.join(', '));
     }
     if (field.type === 'checkboxes') {
       return escapeHtml(value.map((v) => field.options.find((option) => option.value === v)?.label ?? v).join(', '));
