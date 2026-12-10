@@ -2369,7 +2369,7 @@ window.academyConfig = {
       {
         id: 'about',
         title: 'About you',
-        intro: 'How we reach you, and how we match you to your event results.',
+        intro: 'How we reach you, how we match you to your event results, and a little of your history with WTC.',
         fields: [
           { id: 'fullName', type: 'text', label: 'Your name', required: true },
           { id: 'email', type: 'email', label: 'Email', required: true },
@@ -2386,6 +2386,54 @@ window.academyConfig = {
             type: 'text',
             label: 'Regional team or local group, if you have one',
             placeholder: 'e.g. Great Lakes Kill Team',
+          },
+          {
+            id: 'wtcBefore',
+            type: 'radio',
+            label: 'Have you been to WTC before?',
+            required: true,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'hasSponsor',
+            type: 'radio',
+            label: 'Do you have a sponsor for your application?',
+            help: 'Someone in the community backing your application. Not needed to apply.',
+            required: true,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'sponsorName',
+            type: 'text',
+            label: 'Who is your sponsor?',
+            placeholder: 'Their name, and Discord handle if you have it',
+            required: true,
+            showIf: (answers) => answers.hasSponsor === 'yes',
+          },
+          {
+            id: 'goldenTicket',
+            type: 'radio',
+            label: 'Have you won a Golden Ticket in the last 12 months?',
+            required: true,
+            options: [
+              { value: 'yes', label: 'Yes' },
+              { value: 'no', label: 'No' },
+            ],
+          },
+          {
+            id: 'goldenTicketEvents',
+            type: 'textarea',
+            label: 'Which event or events?',
+            placeholder: 'One per line, e.g. event name, city, month',
+            rows: 2,
+            required: true,
+            showIf: (answers) => answers.goldenTicket === 'yes',
           },
         ],
       },
@@ -2721,7 +2769,7 @@ window.academyConfig = {
   const steps = [...questions.steps, REVIEW_STEP];
   const allFields = questions.steps.flatMap((step) => step.fields);
   // Fields whose value changes which other fields are shown; changing them re-renders the step.
-  const DEPENDENCY_FIELDS = new Set(['applyingAs', 'practiceCommitment', 'volunteerInterest', 'volunteerRoles']);
+  const DEPENDENCY_FIELDS = new Set(['applyingAs', 'hasSponsor', 'goldenTicket', 'practiceCommitment', 'volunteerInterest', 'volunteerRoles']);
 
   let state = loadState();
   let saveTimer = null;
