@@ -2152,7 +2152,7 @@ h4 {
         </details>
         <details>
           <summary>Do I need to be a top player to join?</summary>
-          <p>No. The Academy is for anyone who wants to get better at team play and help build Team USA. The players who travel to <span data-event="city-short">Kraków</span> are picked from the Academy later in the season, and everyone is held to the same standard. Conduct counts as much as skill.</p>
+          <p>No. The Academy is for anyone who wants to get better at team play and help build Team USA. To join as a player, you need at least one of these: you have been to WTC before, you have a sponsor, or you have won a Golden Ticket in the last 12 months. Volunteers can join without any of them. The players who travel to <span data-event="city-short">Kraków</span> are picked from the Academy later in the season, and everyone is held to the same standard. Conduct counts as much as skill.</p>
         </details>
         <details>
           <summary>I am not sure I can travel. Should I still apply?</summary>
@@ -2360,7 +2360,11 @@ window.academyConfig = {
             label: 'How do you want to join?',
             required: true,
             options: [
-              { value: 'player', label: `As a player: practice with the Academy and aim for ${event.name}` },
+              {
+                value: 'player',
+                label: `As a player: practice with the Academy and aim for ${event.name}`,
+                description: 'To join as a player, you need at least one of these: you have been to WTC before, you have a sponsor, or you have won a Golden Ticket in the last 12 months.',
+              },
               { value: 'volunteer', label: 'As a volunteer: help build the team behind the scenes' },
             ],
           },
@@ -2401,7 +2405,7 @@ window.academyConfig = {
             id: 'hasSponsor',
             type: 'radio',
             label: 'Do you have a sponsor for your application?',
-            help: 'Someone in the community backing your application. Not needed to apply.',
+            help: 'Someone in the community backing your application.',
             required: true,
             options: [
               { value: 'yes', label: 'Yes' },
