@@ -2151,6 +2151,10 @@ h4 {
           <p>No. Regional foundings organize local scenes and have their own application. The Academy is for individual players trying out for Team USA, and for volunteers. You do not need to belong to a region to apply, though tell us if you do.</p>
         </details>
         <details>
+          <summary>How is my information stored?</summary>
+          <p>Your application is encrypted in your browser before it is sent, and only the Academy organizer holds the key to read it. It is stored in Google Firebase, never published, and used only to run the Academy. Ask on Discord any time to have it deleted.</p>
+        </details>
+        <details>
           <summary>Do I need to be a top player to join?</summary>
           <p>No. The Academy is for anyone who wants to get better at team play and help build Team USA. To join as a player, you need at least one of these: you have been to WTC before, you have a sponsor, or you have won a Golden Ticket in the last 12 months. Volunteers can join without any of them. The players who travel to <span data-event="city-short">Kraków</span> are picked from the Academy later in the season, and everyone is held to the same standard. Conduct counts as much as skill.</p>
         </details>
@@ -2266,6 +2270,10 @@ window.academyConfig = {
       authDomain: 'usa-killteam-founders.firebaseapp.com',
     },
     applicationsCollection: 'academyApplications',
+    // Public key that encrypts each application in the applicant's browser before it is sent. Only the
+    // matching private key, kept off this repository on the organizer's computer, can read them.
+    // Set by npm run academy:keygen in founders-backend. While it is null, online submission stays off.
+    encryptionKey: null,
     // Shown on the confirmation screen when submission is switched off.
     contactNote: 'Send the downloaded file to the USA Killteam organizers in the project Discord.',
   },
@@ -2756,7 +2764,7 @@ window.academyConfig = {
   const questions = window.academyApplication;
   const store = window.AcademyStore;
   const DRAFT_KEY = 'wtc-academy-preview-draft';
-  const SCHEMA_VERSION = 1;
+  const SCHEMA_VERSION = 2;
 
   const form = document.getElementById('application-form');
   const content = document.getElementById('step-content');
@@ -3160,11 +3168,13 @@ window.academyConfig = {
       <p class="step-intro">Check your answers before you send them. Organizers review every application and follow up on Discord or email.</p>
       ${sections}
       <div class="privacy-notice">
-        <h3>What happens to your answers</h3>
+        <h3>How your data is stored</h3>
         <ul>
-          <li>Your application is sent to the USA Killteam organizers and stored privately. Only organizers can read it.</li>
-          <li>Nothing you enter here is published.</li>
-          <li>Organizers may use your BCP email to look up your event results.</li>
+          <li>Your answers are encrypted in your browser before they leave this device. Only the Academy organizer holds the key that unlocks them: not the database host, and not anyone else who works on this site.</li>
+          <li>The encrypted application is stored in Google Firebase. Without the key, the only things visible are your application ID, whether you applied as a player or a volunteer, and the date.</li>
+          <li>Until you submit, your answers are saved only in this browser on this device.</li>
+          <li>Nothing you enter is published. Your answers are used only to run the Academy and pick the traveling team, and your BCP email may be used to look up your event results.</li>
+          <li>Want your application deleted? Ask the organizers on Discord and it will be erased.</li>
         </ul>
       </div>
     `;
