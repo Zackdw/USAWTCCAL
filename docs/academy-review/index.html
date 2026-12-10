@@ -2152,7 +2152,7 @@ h4 {
         </details>
         <details>
           <summary>How is my information stored?</summary>
-          <p>Your application is encrypted in your browser before it is sent, and only the Academy organizer holds the key to read it. It is stored in Google Firebase, never published, and used only to run the Academy. Ask on Discord any time to have it deleted.</p>
+          <p>Your application is sent over an encrypted connection and stored, encrypted, in Google Firebase. Only the USA Killteam organizers who run the Academy's Firebase project can read it. It is never published and is used only to run the Academy. Ask on Discord any time to have it deleted.</p>
         </details>
         <details>
           <summary>Do I need to be a top player to join?</summary>
@@ -2270,10 +2270,6 @@ window.academyConfig = {
       authDomain: 'usa-killteam-founders.firebaseapp.com',
     },
     applicationsCollection: 'academyApplications',
-    // Public key that encrypts each application in the applicant's browser before it is sent. Only the
-    // matching private key, kept off this repository on the organizer's computer, can read them.
-    // Set by npm run academy:keygen in founders-backend. While it is null, online submission stays off.
-    encryptionKey: null,
     // Shown on the confirmation screen when submission is switched off.
     contactNote: 'Send the downloaded file to the USA Killteam organizers in the project Discord.',
   },
@@ -2764,7 +2760,7 @@ window.academyConfig = {
   const questions = window.academyApplication;
   const store = window.AcademyStore;
   const DRAFT_KEY = 'wtc-academy-preview-draft';
-  const SCHEMA_VERSION = 2;
+  const SCHEMA_VERSION = 1;
 
   const form = document.getElementById('application-form');
   const content = document.getElementById('step-content');
@@ -3170,8 +3166,8 @@ window.academyConfig = {
       <div class="privacy-notice">
         <h3>How your data is stored</h3>
         <ul>
-          <li>Your answers are encrypted in your browser before they leave this device. Only the Academy organizer holds the key that unlocks them: not the database host, and not anyone else who works on this site.</li>
-          <li>The encrypted application is stored in Google Firebase. Without the key, the only things visible are your application ID, whether you applied as a player or a volunteer, and the date.</li>
+          <li>Your application is sent over an encrypted connection and stored in Google Firebase, which encrypts it on disk.</li>
+          <li>Only the USA Killteam organizers who run the Academy's Firebase project can read it. The public can only add an application, never read one, including their own.</li>
           <li>Until you submit, your answers are saved only in this browser on this device.</li>
           <li>Nothing you enter is published. Your answers are used only to run the Academy and pick the traveling team, and your BCP email may be used to look up your event results.</li>
           <li>Want your application deleted? Ask the organizers on Discord and it will be erased.</li>
