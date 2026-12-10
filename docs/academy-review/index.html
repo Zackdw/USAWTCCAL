@@ -1758,6 +1758,18 @@ h4 {
   border: 0.5px solid #6e2219;
 }
 
+/* Role descriptions under each option on the volunteer step. */
+.choice-text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.choice-desc {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 /* Preview-only additions: the draft banner, view switching, and the feedback panel. */
 
 :root {
@@ -2527,7 +2539,7 @@ window.academyConfig = {
   const rolesField = window.academyApplication.steps
     .flatMap((step) => step.fields)
     .find((field) => field.id === 'volunteerRoles');
-  rolesField.options = window.academyApplication.volunteerRoles.map(({ value, label }) => ({ value, label }));
+  rolesField.options = window.academyApplication.volunteerRoles.map(({ value, label, description }) => ({ value, label, description }));
 })();
 
   </script>
@@ -2750,7 +2762,7 @@ window.academyConfig = {
       return `
         <label class="choice">
           <input type="${multiple ? 'checkbox' : 'radio'}" name="${field.id}" value="${option.value}" ${checked ? 'checked' : ''}>
-          <span>${escapeHtml(option.label)}</span>
+          <span class="choice-text">${escapeHtml(option.label)}${option.description ? `<small class="choice-desc">${escapeHtml(option.description)}</small>` : ''}</span>
         </label>
       `;
     }).join('');
